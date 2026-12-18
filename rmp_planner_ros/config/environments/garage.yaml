@@ -1,0 +1,49 @@
+# RMP-Nav planner parameters tuned for the "garage" environment.
+rmp_explore_planner:
+  ros__parameters:
+    # Interfaces
+    robot_state_topic: "state_estimation"
+    twist_command_topic: "cmd_vel"
+
+    # TF lookups [s]
+    tf_lookup_delay: 0.05
+    tf_lookup_retry_period: 0.02
+    tf_lookup_max_time: 0.25
+
+    # Control loop [s]: one control period is integrated with steps of integrator_step_size
+    control_period: 0.1
+    integrator_step_size: 0.001
+
+    # Command generation
+    lookahead_distance: 1.5  # Look-ahead point for obstacle avoidance [m]
+    max_linear_speed: 2.0  # [m/s]
+    max_angular_speed: 0.5  # [rad/s]
+    turn_in_place_when_goal_behind: true
+    turn_in_place_yaw_threshold_rad: 3.0  # Rotate in place if |bearing to goal| exceeds this [rad]
+
+    # Goal attraction policy
+    goal_policy_params.alpha: 90.0  # Attraction gain
+    goal_policy_params.beta: 80.0  # Damping gain
+    goal_policy_params.c: 0.5  # Softmax smoothing
+    goal_policy_params.a: 100.0  # Metric weight
+    goal_policy_params.disable_attractor_near_goal: true  # Attenuate attraction within 1 m of the goal
+
+    # Heading policy
+    yaw_policy_params.alpha: 15.0  # Attraction gain
+    yaw_policy_params.beta: 30.0  # Damping gain
+    yaw_policy_params.c: 0.5  # Softmax smoothing
+    yaw_policy_params.a: 55.0  # Metric weight (yaw axis)
+    yaw_policy_params.angle_forward: 0.0  # Heading offset [rad]
+
+    # Obstacle avoidance policy
+    map_obstacles_policy_params.r: 0.8  # Minimum influence radius [m]
+    map_obstacles_policy_params.eta_rep: 80.0  # Repulsion gain
+    map_obstacles_policy_params.eta_damp: 340.0  # Damping gain
+    map_obstacles_policy_params.enable_repulsor: true
+    map_obstacles_policy_params.enable_damper: true
+
+    # Visualization (/policy markers)
+    publish_debug_visuals_every_n_iterations: 5
+    goal_policy_marker_scale: 0.2
+    yaw_policy_marker_scale: 0.2
+    map_obstacles_policy_marker_scale: 0.1

@@ -1,0 +1,21 @@
+wavemap_node:
+  ros__parameters:
+    # Frames
+    map_frame: "map"                # World frame of the map
+    sensor_frame: "sensor_at_scan"  # Frame of the incoming point clouds
+    robot_frame: "sensor_at_scan"   # Frame used as robot position for obstacle extraction
+
+    # Point cloud range filter [m]
+    min_range: 0.2
+    max_range: 10.0
+
+    # Height of the sensor above the ground [m]; cells below the
+    # (slope-aware) ground plane are not treated as obstacles.
+    ground_height: 0.75
+
+    # Obstacle extraction
+    occupancy_threshold: 0.1        # Log-odds above which a cell is an obstacle
+    obstacle_radius: 6.0            # Radius around the robot for obstacle extraction [m]
+
+    # Local map size: blocks further than this from the robot are removed [m]
+    crop_radius: 15.0

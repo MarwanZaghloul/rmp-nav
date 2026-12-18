@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>rmpcpp</name>
+  <version>1.0.0</version>
+  <description>Header-only C++ implementation of Riemannian Motion Policies (RMPs), adapted for RMP-Nav.</description>
+  <maintainer email="marwan.mamdouh.zaghloul@gmail.com">Marwan Zaghloul</maintainer>
+  <license>GPL-3.0-or-later</license>
+  <author email="mpantic@ethz.ch">Michael Pantic</author>
+  <author email="marwan.mamdouh.zaghloul@gmail.com">Marwan Zaghloul</author>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>eigen3_cmake_module</buildtool_depend>
+  <buildtool_export_depend>eigen3_cmake_module</buildtool_export_depend>
+
+  <depend>eigen</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

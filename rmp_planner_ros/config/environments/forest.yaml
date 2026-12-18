@@ -1,0 +1,55 @@
+# RMP-Nav planner parameters tuned for the AEDE "forest" environment
+# (dense tree trunks, ~1.7-2.4 m apart). Requires the sensor-frame transform fix
+# in planner_server.cpp (robot at the sensor origin, goal = T_sensor_map * goal).
+rmp_explore_planner:
+  ros__parameters:
+    # Interfaces
+    robot_state_topic: "state_estimation"
+    twist_command_topic: "cmd_vel"
+
+    # TF lookups [s]
+    tf_lookup_delay: 0.05
+    tf_lookup_retry_period: 0.02
+    tf_lookup_max_time: 0.25
+
+    # Control loop [s]: 20 Hz, matching the 20 Hz obstacle updates. AEDE applies
+    # cmd_vel instantly, so a shorter period keeps each command step small.
+    control_period: 0.05
+    integrator_step_size: 0.001
+
+    # Command generation
+    lookahead_distance: 0.8   # [m] Short enough that turning in place does not sweep the
+                              # look-ahead point into neighbouring trunks
+    max_linear_speed: 2.0     # [m/s] Not reached: cruise speed is alpha/beta of the goal policy
+    max_angular_speed: 0.5    # [rad/s]
+    turn_in_place_when_goal_behind: true
+    turn_in_place_yaw_threshold_rad: 2.0  # Rotate in place when the goal is > ~115 deg off the heading
+
+    # Goal attraction policy: cruise speed = alpha / beta = 1.0 m/s
+    goal_policy_params.alpha: 70.0
+    goal_policy_params.beta: 70.0   # ~14 ms velocity time constant
+    goal_policy_params.c: 0.5
+    goal_policy_params.a: 100.0
+    goal_policy_params.disable_attractor_near_goal: true
+
+    # Heading policy: steady yaw rate = alpha/beta * s(error) <= ~0.45 rad/s, just under the cap.
+    # The goal policy also weights the yaw axis with a = 100, so this policy holds a 25/125 share.
+    yaw_policy_params.alpha: 15.0
+    yaw_policy_params.beta: 30.0
+    yaw_policy_params.c: 0.5
+    yaw_policy_params.a: 25.0
+    yaw_policy_params.angle_forward: 0.0
+
+    # Obstacle avoidance policy. Effective influence radius = max(1.125, r) = 1.125 m around the
+    # look-ahead point, so trunks matter up to ~1.9 m ahead; the damper brakes only while approaching.
+    map_obstacles_policy_params.r: 1.0
+    map_obstacles_policy_params.eta_rep: 50.0
+    map_obstacles_policy_params.eta_damp: 340.0
+    map_obstacles_policy_params.enable_repulsor: true
+    map_obstacles_policy_params.enable_damper: true
+
+    # Visualization (/policy markers)
+    publish_debug_visuals_every_n_iterations: 5
+    goal_policy_marker_scale: 0.2
+    yaw_policy_marker_scale: 0.2
+    map_obstacles_policy_marker_scale: 0.1

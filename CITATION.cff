@@ -1,0 +1,84 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "RMP-Nav: Riemannian Motion Policy Navigation for Autonomous Exploration with Differential-Drive Robots"
+version: 1.0.0
+license: GPL-3.0-or-later
+repository-code: "https://github.com/MarwanZaghloul/rmp-nav"
+authors:
+  - family-names: Zaghloul
+    given-names: Marwan
+    email: marwan.mamdouh.zaghloul@gmail.com
+keywords:
+  - Riemannian Motion Policies
+  - reactive navigation
+  - autonomous exploration
+  - differential-drive robots
+  - wavemap
+  - ROS 2
+references:
+  - type: conference-paper
+    title: "Waverider: Leveraging Hierarchical, Multi-Resolution Maps for Efficient and Reactive Obstacle Avoidance"
+    authors:
+      - family-names: Reijgwart
+        given-names: Victor
+      - family-names: Pantic
+        given-names: Michael
+      - family-names: Siegwart
+        given-names: Roland
+      - family-names: Ott
+        given-names: Lionel
+    conference:
+      name: "IEEE International Conference on Robotics and Automation (ICRA)"
+    year: 2024
+  - type: conference-paper
+    title: "Efficient volumetric mapping of multi-scale environments using wavelet-based compression"
+    authors:
+      - family-names: Reijgwart
+        given-names: Victor
+      - family-names: Cadena
+        given-names: Cesar
+      - family-names: Siegwart
+        given-names: Roland
+      - family-names: Ott
+        given-names: Lionel
+    conference:
+      name: "Robotics: Science and Systems (RSS)"
+    year: 2023
+    doi: 10.15607/RSS.2023.XIX.065
+  - type: conference-paper
+    title: "Autonomous Exploration Development Environment and the Planning Algorithms"
+    authors:
+      - family-names: Cao
+        given-names: Chao
+      - family-names: Zhu
+        given-names: Hongbiao
+      - family-names: Yang
+        given-names: Fan
+      - family-names: Xia
+        given-names: Yukun
+      - family-names: Choset
+        given-names: Howie
+      - family-names: Oh
+        given-names: Jean
+      - family-names: Zhang
+        given-names: Ji
+    conference:
+      name: "IEEE International Conference on Robotics and Automation (ICRA)"
+    year: 2022
+  - type: article
+    title: "Representation Granularity Enables Time-Efficient Autonomous Exploration in Large, Complex Worlds"
+    authors:
+      - family-names: Cao
+        given-names: Chao
+      - family-names: Zhu
+        given-names: Hongbiao
+      - family-names: Ren
+        given-names: Zhongqiang
+      - family-names: Choset
+        given-names: Howie
+      - family-names: Zhang
+        given-names: Ji
+    journal: "Science Robotics"
+    volume: 8
+    issue: 80
+    year: 2023
